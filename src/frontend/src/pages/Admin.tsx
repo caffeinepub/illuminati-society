@@ -15,7 +15,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Crown, Eye, Filter, LogIn, LogOut, Shield, Users } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Crown,
+  Eye,
+  Filter,
+  LogIn,
+  LogOut,
+  Shield,
+  Users,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import type { Submission } from "../backend";
@@ -81,9 +91,17 @@ export default function Admin() {
   const { data: isAdmin, isLoading: adminLoading } = useIsAdmin();
   const { data: submissions, isLoading: subLoading } =
     useSubmissionsByPlan(planFilter);
+  const [copied, setCopied] = useState(false);
 
   const isLoggedIn = !!identity;
   const isLoggingIn = loginStatus === "logging-in";
+  const principalId = identity?.getPrincipal().toString() ?? "";
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(principalId);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -101,11 +119,6 @@ export default function Admin() {
           </span>
         </div>
         <div className="flex items-center gap-3">
-          {isLoggedIn && (
-            <span className="text-xs text-muted-foreground hidden sm:block">
-              {identity?.getPrincipal().toString().slice(0, 20)}...
-            </span>
-          )}
           <Button
             variant="outline"
             size="sm"
@@ -135,17 +148,7 @@ export default function Admin() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-10">
-        {isInitializing ? (
-          <div
-            className="flex flex-col items-center justify-center min-h-[60vh] gap-4"
-            data-ocid="admin.loading_state"
-          >
-            <Shield className="w-10 h-10 text-gold animate-pulse" />
-            <p className="text-muted-foreground font-cinzel text-sm uppercase tracking-widest">
-              Loading...
-            </p>
-          </div>
-        ) : !isLoggedIn ? (
+        {!isLoggedIn ? (
           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center gap-6">
             <div
               className="w-20 h-20 rounded-full flex items-center justify-center"
@@ -174,7 +177,7 @@ export default function Admin() {
               {isLoggingIn ? "Authenticating..." : "Access Admin Panel"}
             </Button>
           </div>
-        ) : adminLoading ? (
+        ) : isInitializing || adminLoading ? (
           <div
             className="flex flex-col items-center justify-center min-h-[60vh] gap-4"
             data-ocid="admin.loading_state"
@@ -188,7 +191,7 @@ export default function Admin() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center min-h-[60vh] text-center gap-4"
+            className="flex flex-col items-center justify-center min-h-[60vh] text-center gap-6"
             data-ocid="admin.error_state"
           >
             <div
@@ -210,8 +213,42 @@ export default function Admin() {
               Access Denied
             </h1>
             <p className="text-muted-foreground">
-              You do not have administrator privileges for this Society.
+              You do not have administrator privileges. Share your Principal ID
+              with the admin to get access.
             </p>
+            <div
+              className="w-full max-w-lg rounded-lg p-4 text-left"
+              style={{
+                background: "oklch(0.11 0 0)",
+                border: "1px solid oklch(0.72 0.12 85 / 30%)",
+              }}
+            >
+              <p className="text-xs font-cinzel uppercase tracking-widest text-gold mb-2">
+                Your Principal ID
+              </p>
+              <p
+                className="text-sm text-foreground break-all select-all font-mono"
+                style={{ wordBreak: "break-all" }}
+              >
+                {principalId}
+              </p>
+              <Button
+                size="sm"
+                onClick={handleCopy}
+                className="mt-3 font-cinzel text-xs uppercase tracking-wider text-black"
+                style={{ background: "oklch(0.72 0.12 85)" }}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3 h-3 mr-1" /> Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3 mr-1" /> Copy ID
+                  </>
+                )}
+              </Button>
+            </div>
           </motion.div>
         ) : (
           <motion.div

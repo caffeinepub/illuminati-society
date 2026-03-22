@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useNavigate } from "@tanstack/react-router";
 import {
   AlertCircle,
   CheckCircle,
@@ -50,6 +51,7 @@ export default function PaymentModal({
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { mutateAsync: submitMembership, isPending } = useSubmitMembership();
+  const navigate = useNavigate();
 
   const selectedPlan = PLANS.find((p) => p.name === plan) || PLANS[0];
 
@@ -84,15 +86,12 @@ export default function PaymentModal({
         screenshotFile: screenshot,
       });
       onClose();
-      toast.success(
-        "Your application has been received! Our team will contact you shortly with your confirmation.",
-        { duration: 6000 },
-      );
       setName("");
       setEmail("");
       setPhone("");
       setScreenshot(null);
       setPreviewUrl(null);
+      navigate({ to: "/thank-you" });
     } catch {
       toast.error("Submission failed. Please try again.");
     }

@@ -16,6 +16,11 @@ actor {
   let accessControlState = AccessControl.initState();
   include MixinAuthorization(accessControlState);
 
+  // Hardcoded admin principal - always has admin access
+  let HARDCODED_ADMIN = Principal.fromText("4pffu-hxlch-qlsii-bwvva-ngnd7-jfqc7-xp7bj-6wcvg-6rv5b-smsm6-5qe");
+  accessControlState.userRoles.add(HARDCODED_ADMIN, #admin);
+  accessControlState.adminAssigned := true;
+
   public type Submission = {
     id : Nat;
     name : Text;
@@ -35,7 +40,7 @@ actor {
 
   var nextId = 0;
 
-  public shared ({ caller }) func submitMembership(name : Text, email : Text, phone : Text, plan : Text, screenshotBlobId : Storage.ExternalBlob) : async Nat {
+  public shared func submitMembership(name : Text, email : Text, phone : Text, plan : Text, screenshotBlobId : Storage.ExternalBlob) : async Nat {
     let id = nextId;
     nextId += 1;
 

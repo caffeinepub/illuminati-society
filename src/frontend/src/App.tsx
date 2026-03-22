@@ -9,6 +9,7 @@ import {
 import { InternetIdentityProvider } from "./hooks/useInternetIdentity";
 import Admin from "./pages/Admin";
 import Home from "./pages/Home";
+import ThankYou from "./pages/ThankYou";
 
 const queryClient = new QueryClient();
 
@@ -28,7 +29,17 @@ const adminRoute = createRoute({
   component: Admin,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, adminRoute]);
+const thankYouRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/thank-you",
+  component: ThankYou,
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  adminRoute,
+  thankYouRoute,
+]);
 
 const router = createRouter({ routeTree, history: hashHistory });
 
