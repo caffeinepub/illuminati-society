@@ -1,0 +1,274 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0.08 0 0;
+    /* Toned from 0.94 → 0.76: warm off-white, not harsh bright white */
+    --foreground: 0.76 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.76 0 0;
+    --popover: 0.12 0 0;
+    --popover-foreground: 0.76 0 0;
+    --primary: 0.72 0.12 85;
+    --primary-foreground: 0.08 0 0;
+    --secondary: 0.14 0 0;
+    --secondary-foreground: 0.76 0 0;
+    --muted: 0.15 0 0;
+    /* Raised from 0.59 → 0.63 for better legibility */
+    --muted-foreground: 0.63 0 0;
+    --accent: 0.38 0.16 20;
+    --accent-foreground: 0.76 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.72 0.12 85 / 22%;
+    --input: 0.72 0.12 85 / 15%;
+    --ring: 0.72 0.12 85;
+    --chart-1: 0.72 0.12 85;
+    --chart-2: 0.38 0.16 20;
+    --chart-3: 0.6 0.1 85;
+    --chart-4: 0.5 0.08 85;
+    --chart-5: 0.3 0.12 20;
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.76 0 0;
+    --sidebar-primary: 0.72 0.12 85;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.14 0 0;
+    --sidebar-accent-foreground: 0.76 0 0;
+    --sidebar-border: 0.72 0.12 85 / 20%;
+    --sidebar-ring: 0.72 0.12 85;
+    --gold: 0.72 0.12 85;
+    --gold-bright: 0.82 0.13 85;
+    --crimson: 0.38 0.16 20;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    /* Scanline removed — was fighting section backgrounds and felt cheap */
+  }
+}
+
+@layer utilities {
+  .font-cinzel {
+    font-family: "Cinzel", serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-gold-bright {
+    color: oklch(var(--gold-bright));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold) / 40%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--gold)),
+      oklch(var(--gold-bright)),
+      oklch(var(--gold))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Eye symbol — restrained glow, not neon */
+  .eye-symbol-glow {
+    filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.4))
+      drop-shadow(0 0 40px rgba(201, 168, 76, 0.15));
+    animation: eye-pulse 5s ease-in-out infinite;
+  }
+
+  /* Card borders — clean 1px, subtle */
+  .card-gold-border {
+    border: 1px solid oklch(var(--gold) / 22%);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .card-gold-border:hover {
+    border-color: oklch(var(--gold) / 55%);
+    box-shadow: 0 0 16px oklch(var(--gold) / 12%), 0 8px 32px rgba(0, 0, 0, 0.6);
+    /* No transform here — Tailwind utilities handle lift on the element */
+  }
+
+  /* Supreme animated border — fixed z-index, restrained glow cycle */
+  .supreme-animated {
+    position: relative;
+    border: none;
+    animation: supreme-pulse 4s ease-in-out infinite;
+  }
+
+  .supreme-animated::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      #c9a84c,
+      #6b0000,
+      #e8c96a,
+      #6b0000,
+      #c9a84c
+    );
+    background-size: 300% 300%;
+    animation: supreme-gradient 5s ease infinite;
+    /* z-index removed — was hiding border behind card background */
+    padding: 1px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Shimmer gold text for financial reward line */
+  .text-shimmer-gold {
+    background: linear-gradient(90deg, #c9a84c 0%, #f0d878 40%, #c9a84c 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer-text 3s linear infinite;
+  }
+
+  /* Gold shimmer button — smooth bg shift on hover, no looping animation */
+  .animate-shimmer-btn {
+    background-color: oklch(var(--gold));
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .animate-shimmer-btn:hover {
+    background-color: oklch(var(--gold-bright));
+    box-shadow: 0 0 20px oklch(var(--gold) / 35%), 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ============ KEYFRAMES ============ */
+
+@keyframes eye-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.4))
+      drop-shadow(0 0 40px rgba(201, 168, 76, 0.15));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(232, 201, 106, 0.55))
+      drop-shadow(0 0 60px rgba(201, 168, 76, 0.22));
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.04;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes supreme-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(201, 168, 76, 0.2), 0 0 40px
+      rgba(201, 168, 76, 0.07);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(107, 0, 0, 0.3), 0 0 50px rgba(107, 0, 0, 0.1);
+  }
+}
+
+@keyframes supreme-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============ ANIMATION CLASSES ============ */
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ============ SCROLLBAR ============ */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.07 0 0);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--gold) / 35%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--gold) / 60%);
+}
